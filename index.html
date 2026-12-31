@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTURE LINK</title>
+<style>
+body{margin:0;font-family:Arial;background:#07152e;color:white;text-align:center}
+header{padding:25px;background:#102b55}
+h1{color:#38aaff;font-size:32px}
+main{padding:25px}
+.card{background:#142b4d;padding:20px;margin:15px auto;border-radius:14px;max-width:450px}
+button{background:#1689e8;color:white;border:0;padding:12px 20px;border-radius:8px;margin:6px;font-size:16px}
+input,textarea{width:90%;padding:12px;margin:8px 0;border-radius:7px;border:0}
+p{line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>FUTURE LINK 🌍</h1>
+<p>A platform to connect ideas and build the future.</p>
+<button onclick="lang('en')">English</button>
+<button onclick="lang('hi')">हिंदी</button>
+</header>
+<main>
+<h2 id="welcome">Welcome to FUTURE LINK</h2>
+<p id="intro">Connect ideas, share problems and build solutions together.</p>
+<div class="card">
+<h2 id="problem">Share a Problem</h2>
+<textarea id="message" placeholder="Write your problem or idea..."></textarea>
+<button onclick="send()">Submit</button>
+<p id="notice">Demo only: submissions are not stored or shared yet.</p>
+</div>
+<div class="card">
+<h2 id="ideas">Share an Idea</h2>
+<p>Every great future begins with an idea.</p>
+</div>
+<div class="card">
+<h2 id="team">Join Us</h2>
+<p>Learn, collaborate and build the future together.</p>
+</div>
+</main>
+<script>
+function lang(x){
+let hi=x==="hi";
+document.getElementById("welcome").innerText=hi?"FUTURE LINK में आपका स्वागत है":"Welcome to FUTURE LINK";
+document.getElementById("intro").innerText=hi?"विचार जोड़ें, समस्याएँ साझा करें और समाधान बनाएँ।":"Connect ideas, share problems and build solutions together.";
+document.getElementById("problem").innerText=hi?"समस्या साझा करें":"Share a Problem";
+document.getElementById("ideas").innerText=hi?"अपना विचार साझा करें":"Share an Idea";
+document.getElementById("team").innerText=hi?"हमसे जुड़ें":"Join Us";
+document.getElementById("message").placeholder=hi?"अपनी समस्या या विचार लिखें...":"Write your problem or idea...";
+document.getElementById("notice").innerText=hi?"यह डेमो है। अभी जानकारी सेव या साझा नहीं होती।":"Demo only: submissions are not stored or shared yet.";
+}
+function send(){
+alert("Thank you! This is a demo. Your message has not been saved.");
+}
+</script>
+</body>
+</html>
