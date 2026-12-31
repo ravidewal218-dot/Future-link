@@ -6,54 +6,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUTURE LINK</title>
 <style>
-body{margin:0;font-family:Arial;background:#07152e;color:white;text-align:center}
-header{padding:25px;background:#102b55}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{text-align:center;padding:30px 15px;background:#102b55}
 h1{color:#38aaff;font-size:32px}
-main{padding:25px}
-.card{background:#142b4d;padding:20px;margin:15px auto;border-radius:14px;max-width:450px}
-button{background:#1689e8;color:white;border:0;padding:12px 20px;border-radius:8px;margin:6px;font-size:16px}
-input,textarea{width:90%;padding:12px;margin:8px 0;border-radius:7px;border:0}
-p{line-height:1.6}
+main{max-width:650px;margin:auto;padding:20px}
+.card{background:#142b4d;padding:22px;margin:18px 0;border-radius:14px}
+input,textarea{width:100%;padding:13px;margin:10px 0;border:0;border-radius:7px;font-size:16px}
+textarea{min-height:110px}
+button{background:#1689e8;color:white;border:0;padding:13px 18px;border-radius:7px;font-size:16px;margin:5px;cursor:pointer}
+.small{color:#b9cce5;font-size:13px}
+#result{word-break:break-word;color:#7ed5ff}
 </style>
 </head>
 <body>
 <header>
 <h1>FUTURE LINK 🌍</h1>
 <p>A platform to connect ideas and build the future.</p>
-<button onclick="lang('en')">English</button>
-<button onclick="lang('hi')">हिंदी</button>
+<p>विचारों को जोड़ना और भविष्य बनाना।</p>
 </header>
+
 <main>
-<h2 id="welcome">Welcome to FUTURE LINK</h2>
-<p id="intro">Connect ideas, share problems and build solutions together.</p>
 <div class="card">
-<h2 id="problem">Share a Problem</h2>
-<textarea id="message" placeholder="Write your problem or idea..."></textarea>
-<button onclick="send()">Submit</button>
-<p id="notice">Demo only: submissions are not stored or shared yet.</p>
+<h2>Share Your Problem</h2>
+<h3>अपनी समस्या बताएँ</h3>
+<textarea id="problem" placeholder="Write your problem here... / अपनी समस्या लिखें"></textarea>
+<button onclick="shareProblem()">Submit Problem / समस्या भेजें</button>
+<p id="result"></p>
 </div>
+
 <div class="card">
-<h2 id="ideas">Share an Idea</h2>
-<p>Every great future begins with an idea.</p>
+<h2>Find Your Problem</h2>
+<h3>अपनी समस्या खोजें</h3>
+<input id="tracking" placeholder="Enter your Tracking ID">
+<button onclick="findProblem()">Find / खोजें</button>
+<p id="found"></p>
 </div>
+
 <div class="card">
-<h2 id="team">Join Us</h2>
-<p>Learn, collaborate and build the future together.</p>
+<h2>Our Mission 🌍</h2>
+<p>Connecting people, ideas and solutions to build a better future.</p>
+<p>लोगों, विचारों और समाधानों को जोड़कर बेहतर भविष्य बनाना।</p>
 </div>
+
+<p class="small">DEMO VERSION: Submissions are stored only in this browser on this device. They are not shared with other users. / यह डेमो है, असली सार्वजनिक सिस्टम अभी तैयार नहीं है।</p>
 </main>
+
 <script>
-function lang(x){
-let hi=x==="hi";
-document.getElementById("welcome").innerText=hi?"FUTURE LINK में आपका स्वागत है":"Welcome to FUTURE LINK";
-document.getElementById("intro").innerText=hi?"विचार जोड़ें, समस्याएँ साझा करें और समाधान बनाएँ।":"Connect ideas, share problems and build solutions together.";
-document.getElementById("problem").innerText=hi?"समस्या साझा करें":"Share a Problem";
-document.getElementById("ideas").innerText=hi?"अपना विचार साझा करें":"Share an Idea";
-document.getElementById("team").innerText=hi?"हमसे जुड़ें":"Join Us";
-document.getElementById("message").placeholder=hi?"अपनी समस्या या विचार लिखें...":"Write your problem or idea...";
-document.getElementById("notice").innerText=hi?"यह डेमो है। अभी जानकारी सेव या साझा नहीं होती।":"Demo only: submissions are not stored or shared yet.";
+function shareProblem(){
+ const p=document.getElementById("problem").value.trim();
+ if(!p){alert("Please write your problem first.");return;}
+ const id="FL"+Math.random().toString(36).substring(2,8).toUpperCase();
+ const data={problem:p};
+ localStorage.setItem(id,JSON.stringify(data));
+ document.getElementById("result").innerHTML="Your Tracking ID: <b>"+id+"</b><br>Save this ID.";
+ document.getElementById("problem").value="";
 }
-function send(){
-alert("Thank you! This is a demo. Your message has not been saved.");
+function findProblem(){
+ const id=document.getElementById("tracking").value.trim().toUpperCase();
+ const data=localStorage.getItem(id);
+ document.getElementById("found").textContent=data
+ ? "Problem: "+JSON.parse(data).problem
+ : "Not found on this device. / इस डिवाइस पर नहीं मिली।";
 }
 </script>
 </body>
