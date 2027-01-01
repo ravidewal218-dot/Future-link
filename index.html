@@ -13,10 +13,10 @@ h1{color:#38aaff;font-size:32px}
 main{max-width:650px;margin:auto;padding:20px}
 .card{background:#142b4d;padding:22px;margin:18px 0;border-radius:14px}
 input,textarea{width:100%;padding:13px;margin:10px 0;border:0;border-radius:7px;font-size:16px}
-textarea{min-height:110px}
+textarea{min-height:100px}
 button{background:#1689e8;color:white;border:0;padding:13px 18px;border-radius:7px;font-size:16px;margin:5px;cursor:pointer}
 .small{color:#b9cce5;font-size:13px}
-#result{word-break:break-word;color:#7ed5ff}
+.result{color:#7ed5ff;word-break:break-word}
 </style>
 </head>
 <body>
@@ -25,22 +25,32 @@ button{background:#1689e8;color:white;border:0;padding:13px 18px;border-radius:7
 <p>A platform to connect ideas and build the future.</p>
 <p>विचारों को जोड़ना और भविष्य बनाना।</p>
 </header>
-
 <main>
+
 <div class="card">
 <h2>Share Your Problem</h2>
 <h3>अपनी समस्या बताएँ</h3>
-<textarea id="problem" placeholder="Write your problem here... / अपनी समस्या लिखें"></textarea>
+<textarea id="problem" placeholder="Write your problem / अपनी समस्या लिखें"></textarea>
 <button onclick="shareProblem()">Submit Problem / समस्या भेजें</button>
-<p id="result"></p>
+<p id="result" class="result"></p>
 </div>
 
 <div class="card">
 <h2>Find Your Problem</h2>
 <h3>अपनी समस्या खोजें</h3>
-<input id="tracking" placeholder="Enter your Tracking ID">
+<input id="tracking" placeholder="Enter Tracking ID">
 <button onclick="findProblem()">Find / खोजें</button>
 <p id="found"></p>
+</div>
+
+<div class="card">
+<h2>Suggest a Solution</h2>
+<h3>समाधान सुझाएँ</h3>
+<input id="solutionID" placeholder="Enter Problem Tracking ID">
+<input id="personName" placeholder="Your name / आपका नाम">
+<textarea id="solutionText" placeholder="Write your solution / अपना समाधान लिखें"></textarea>
+<button onclick="suggestSolution()">Submit Solution / समाधान भेजें</button>
+<p id="solutionResult" class="result"></p>
 </div>
 
 <div class="card">
@@ -49,25 +59,42 @@ button{background:#1689e8;color:white;border:0;padding:13px 18px;border-radius:7
 <p>लोगों, विचारों और समाधानों को जोड़कर बेहतर भविष्य बनाना।</p>
 </div>
 
-<p class="small">DEMO VERSION: Submissions are stored only in this browser on this device. They are not shared with other users. / यह डेमो है, असली सार्वजनिक सिस्टम अभी तैयार नहीं है।</p>
-</main>
+<p class="small">DEMO VERSION: Data is stored only in this browser on this device. It is not shared with other users. Use a nickname instead of your full name.</p>
 
+</main>
 <script>
 function shareProblem(){
- const p=document.getElementById("problem").value.trim();
- if(!p){alert("Please write your problem first.");return;}
- const id="FL"+Math.random().toString(36).substring(2,8).toUpperCase();
- const data={problem:p};
- localStorage.setItem(id,JSON.stringify(data));
- document.getElementById("result").innerHTML="Your Tracking ID: <b>"+id+"</b><br>Save this ID.";
- document.getElementById("problem").value="";
+const p=document.getElementById("problem").value.trim();
+if(!p){alert("Please write your problem");return;}
+const id="FL"+Math.random().toString(36).substring(2,8).toUpperCase();
+localStorage.setItem(id,JSON.stringify({problem:p,solutions:[]}));
+document.getElementById("result").innerHTML="Your Tracking ID: <b>"+id+"</b><br>Save this ID.";
+document.getElementById("problem").value="";
 }
 function findProblem(){
- const id=document.getElementById("tracking").value.trim().toUpperCase();
- const data=localStorage.getItem(id);
- document.getElementById("found").textContent=data
- ? "Problem: "+JSON.parse(data).problem
- : "Not found on this device. / इस डिवाइस पर नहीं मिली।";
+const id=document.getElementById("tracking").value.trim().toUpperCase();
+const data=localStorage.getItem(id);
+if(!data){document.getElementById("found").textContent="Problem not found on this device.";return;}
+const item=JSON.parse(data);
+document.getElementById("found").innerHTML="Problem: "+escapeText(item.problem)+"<br><br>Solutions:<br>"+(item.solutions||[]).map(s=>escapeText(s.name)+": "+escapeText(s.text)).join("<br>");
+}
+function suggestSolution(){
+const id=document.getElementById("solutionID").value.trim().toUpperCase();
+const name=document.getElementById("personName").value.trim();
+const solution=document.getElementById("solutionText").value.trim();
+const raw=localStorage.getItem(id);
+if(!raw){alert("Problem not found on this device.");return;}
+if(!name||!solution){alert("Enter your name and solution.");return;}
+const item=JSON.parse(raw);
+item.solutions=item.solutions||[];
+item.solutions.push({name:name,text:solution});
+localStorage.setItem(id,JSON.stringify(item));
+document.getElementById("solutionResult").textContent="Solution saved on this device.";
+document.getElementById("personName").value="";
+document.getElementById("solutionText").value="";
+}
+function escapeText(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 </script>
 </body>
